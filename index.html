@@ -129,6 +129,7 @@ function xet(el){
   return false;
 }
 f.addEventListener('change',e=>{if(e.target.closest('.sai'))xet(e.target)});
+const tenDep=t=>t.trim().replace(/\s+/g,' ').toLowerCase().replace(/(^|[ -])./g,c=>c.toUpperCase()); // NGUYỄN văn a -> Nguyễn Văn A
 function bao(t){lc.textContent=t;lc.hidden=!t;nut.disabled=false;nut.textContent='Gửi đăng ký'}
 f.addEventListener('submit',e=>{
   e.preventDefault();bao('');
@@ -137,7 +138,7 @@ f.addEventListener('submit',e=>{
   nut.disabled=true;nut.textContent='Đang gửi...';
   fetch(GUI,{method:'POST',body:JSON.stringify(Object.fromEntries(new FormData(f)))}).then(r=>r.json()).then(r=>{
     if(!r.ok)return bao(r.loi);
-    document.getElementById('ten').textContent=f.hoTen.value.trim();
+    document.getElementById('ten').textContent=tenDep(f.hoTen.value);
     const x=document.getElementById('xong');document.querySelector('.the').before(x);x.parentNode.classList.add('gon');x.hidden=false;x.focus({preventScroll:true});scrollTo(0,0);
   }).catch(()=>bao('Chưa gửi được. Vui lòng kiểm tra mạng rồi thử lại.'));
 });
